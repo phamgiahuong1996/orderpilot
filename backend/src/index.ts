@@ -1,12 +1,17 @@
-import express from 'express';
+import express from "express";
 
 const PORT = 4000;
 const app = express();
 
-app.disable('x-powered-by');
+app.disable("x-powered-by");
 
-app.get('/health', (_, res) => {
-  res.json({"status":"ok"});
+app.use((_, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "http://localhost:3000");
+  next();
+});
+
+app.get("/health", (_, res) => {
+  res.json({ status: "ok" });
 });
 
 app.listen(PORT, (error) => {
