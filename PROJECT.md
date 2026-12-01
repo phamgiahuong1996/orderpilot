@@ -142,41 +142,29 @@ Tỷ lệ tự viết: **Giai đoạn 1 khoảng 50%** (tự gõ phần cốt l�
 |---|---|---|---|
 | 01/12/2026 | Học Express trước, rồi chuyển NestJS | Hiểu bản chất trước khi dùng framework có nhiều tầng trừu tượng | Phải viết lại code 1 lần (cũng là cách ôn tập) |
 | 01/12/2026 | PostgreSQL + Prisma | Phổ biến trong tin tuyển dụng, có pgvector cho RAG | Phải học SQL |
-| 01/12/2026 | Tự động chọn model theo lệnh: mặc định Sonnet, Opus cho /thiet-ke, /code (lập kế hoạch), /ket-kho | Tiết kiệm lượt dùng gói Pro, chỉ dùng model mạnh khi cần suy nghĩ sâu | Phải nhớ dùng /ket-kho khi lỗi khó |
+| 01/12/2026 | Tự động chọn model theo lệnh: mặc định Sonnet, Opus cho /design, /code (lập kế hoạch), /fix-hard | Tiết kiệm lượt dùng gói Pro, chỉ dùng model mạnh khi cần suy nghĩ sâu | Phải nhớ dùng /fix-hard khi lỗi khó |
 | 01/12/2026 | Dùng VS Code + Claude Code | Cùng tài khoản Claude với Project Orderpilot, tự đọc CLAUDE.md → tuân thủ PROJECT.md, có chế độ lập kế hoạch trước khi code | Agent dễ "làm hộ" → phải giới hạn ở Giai đoạn 1; gói Pro có giới hạn lượt dùng |
 
 ## 10. Danh sách "Làm sau" (ý tưởng ngoài scope)
 
 - (trống)
 
-## 11. Lệnh tắt (tôi chỉ gõ 1 từ, AI tự hiểu phải làm gì)
+## 11. Lệnh tắt (tôi chỉ gõ 1 lệnh, AI tự hiểu phải làm gì)
 
 **Trong Claude Code**, mỗi lệnh là một lệnh `/` (nằm trong `.claude/skills/`) và **tự chọn model**. Model mặc định của dự án là **Sonnet** (`.claude/settings.json`).
+**Ở AI khác** (không có lệnh `/`), gõ cùng tên lệnh nhưng bỏ dấu `/`, ví dụ `START-DAY`, `FIX`.
 
-| Lệnh `/` | Model | Ghi chú |
+| Lệnh | Model | AI phải làm |
 |---|---|---|
-| `/bat-dau` | Sonnet | |
-| `/hoc [chủ đề]` | Sonnet | |
-| `/thiet-ke [bản nháp]` | **Opus** | Thiết kế cần suy nghĩ kỹ |
-| `/code [tính năng]` | **Opus** lập kế hoạch → Sonnet thực hiện | Lượt lập kế hoạch dùng Opus, các lượt sau quay về Sonnet |
-| `/ket [lỗi]` | Sonnet | |
-| `/ket-kho [lỗi]` | **Opus** + ultrathink | Khi `/ket` không gỡ được |
-| `/review [@file]` | Sonnet | |
-| `/kiem-tra [phần]` | Sonnet | |
-| `/ket-thuc` | Sonnet | Tự cập nhật mục 8–10 (có hỏi trước) + `docs/journal.md` |
-
-**Ở AI khác** (không có lệnh `/`), gõ chữ in hoa như bảng dưới:
-
-| Tôi gõ | AI phải làm |
-|---|---|
-| **BẮT ĐẦU** | Đọc mục 8, nhắc tôi: đang ở giai đoạn nào, hôm nay nên làm 1 việc gì (vừa sức 3 tiếng), cần đọc phần tài liệu nào. Hỏi tôi đồng ý chưa. |
-| **HỌC [chủ đề]** | Giải thích chủ đề ngắn gọn, so sánh với React, kèm 1 ví dụ code ngắn theo bối cảnh quán ăn. Cuối cùng hỏi tôi 2 câu kiểm tra. |
-| **THIẾT KẾ** | Tôi dán bản nháp. AI phản biện: chỉ vấn đề, đưa 2 phương án khác, so sánh đánh đổi, khuyên cách hợp nhất. CHƯA code. |
-| **CODE** | Lập kế hoạch các bước nhỏ, đợi tôi đồng ý. Sau đó làm từng bước một, mỗi bước kèm cách test. |
-| **KẸT** | Tôi dán code + lỗi. AI hướng dẫn cách tìm nguyên nhân từng bước, CHƯA đưa code sửa ngay. |
-| **REVIEW** | Tôi dán code. AI review như senior: lỗi, bảo mật, hiệu năng. Chỉ gợi ý hướng sửa, để tôi tự sửa. |
-| **KIỂM TRA** | Hỏi tôi 5 câu kiểu phỏng vấn về phần vừa làm, từng câu một, đợi tôi trả lời rồi nhận xét. |
-| **KẾT THÚC** | Đưa ra: (1) nội dung mới cho mục 8 để tôi dán vào file, (2) quyết định thiết kế mới nếu có (mục 9), (3) 3–5 dòng nhật ký hôm nay, (4) gợi ý commit message. |
+| `/start-day` | Sonnet | Đọc mục 8, nói tôi đang ở giai đoạn nào, đề xuất 1 việc hôm nay (vừa 3 tiếng) + tài liệu cần đọc + tiêu chí xong. Hỏi tôi đồng ý chưa. |
+| `/learn [chủ đề]` | Sonnet | Giải thích ngắn, so sánh với React, 1 ví dụ code ngắn bối cảnh quán ăn, hỏi tôi 2 câu kiểm tra. |
+| `/design [bản nháp]` | **Opus** | Phản biện thiết kế: chỉ vấn đề, đưa 2 phương án khác, so sánh đánh đổi, khuyên cách hợp nhất. CHƯA code. |
+| `/code [tính năng]` | **Opus** lập kế hoạch → Sonnet thực hiện | Lập kế hoạch các bước nhỏ, đợi tôi đồng ý, rồi làm từng bước một kèm cách test. |
+| `/fix [lỗi]` | Sonnet | Hướng dẫn tìm nguyên nhân từng bước, CHƯA đưa code sửa ngay. |
+| `/fix-hard [lỗi]` | **Opus** + ultrathink | Khi `/fix` không gỡ được: tìm nguyên nhân gốc rễ, liệt kê giả thuyết, hỏi trước khi sửa. |
+| `/check [@file]` | Sonnet | Review như senior: lỗi, bảo mật, hiệu năng. Chỉ gợi ý hướng sửa, để tôi tự sửa. |
+| `/quiz [phần]` | Sonnet | Hỏi 5 câu kiểu phỏng vấn, từng câu một, chấm điểm /10. |
+| `/end-day` | Sonnet | Đề xuất cập nhật mục 5 (checklist), 8, 9, 10 (hỏi trước khi sửa), ghi nhật ký vào `docs/journal.md`, gợi ý commit message. |
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: thiet-ke
+name: design
 description: Phản biện bản thiết kế (DB, API) của tôi như một senior backend. Dùng model mạnh.
 argument-hint: [bản nháp thiết kế hoặc @file]
 disable-model-invocation: true

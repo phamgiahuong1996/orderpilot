@@ -1,5 +1,5 @@
 ---
-name: hoc
+name: learn
 description: Học một khái niệm mới, giải thích bằng cách so sánh với React.
 argument-hint: [chủ đề]
 disable-model-invocation: true

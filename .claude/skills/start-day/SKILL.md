@@ -1,5 +1,5 @@
 ---
-name: bat-dau
+name: start-day
 description: Bắt đầu một buổi học OrderPilot — xem tiến độ và đề xuất việc hôm nay.
 disable-model-invocation: true
 model: sonnet

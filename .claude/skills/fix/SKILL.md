@@ -1,5 +1,5 @@
 ---
-name: ket
+name: fix
 description: Gỡ lỗi kiểu mentor — hướng dẫn tìm nguyên nhân, chưa đưa code sửa ngay.
 argument-hint: [mô tả lỗi, dán lỗi hoặc @file]
 disable-model-invocation: true
@@ -16,4 +16,4 @@ Lỗi / tình huống: $ARGUMENTS
 4. CHƯA đưa code sửa. Chỉ đưa lời giải khi tôi nói "cho đáp án" hoặc đã thử 2 lần không được.
 5. Sau khi sửa xong, tóm tắt 1 câu bài học rút ra.
 
-Nếu lỗi quá khó, gợi ý tôi dùng /ket-kho.
+Nếu lỗi quá khó, gợi ý tôi dùng /fix-hard.

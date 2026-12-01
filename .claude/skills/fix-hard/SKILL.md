@@ -1,5 +1,5 @@
 ---
-name: ket-kho
+name: fix-hard
 description: Gỡ lỗi khó bằng model mạnh, suy nghĩ sâu. Dùng khi /ket không giải quyết được.
 argument-hint: [mô tả lỗi, dán lỗi hoặc @file]
 disable-model-invocation: true

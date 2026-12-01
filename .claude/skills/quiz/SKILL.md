@@ -1,5 +1,5 @@
 ---
-name: kiem-tra
+name: quiz
 description: Hỏi tôi 5 câu kiểu phỏng vấn về phần vừa làm để kiểm tra đã hiểu thật chưa.
 argument-hint: [tính năng hoặc @file]
 disable-model-invocation: true

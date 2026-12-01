@@ -1,5 +1,5 @@
 ---
-name: ket-thuc
+name: end-day
 description: Kết thúc buổi học — cập nhật tiến độ trong PROJECT.md và gợi ý commit.
 disable-model-invocation: true
 model: sonnet

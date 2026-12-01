@@ -1,5 +1,5 @@
 ---
-name: review
+name: check
 description: Review code tôi tự viết như một senior — chỉ ra vấn đề, để tôi tự sửa.
 argument-hint: [@file hoặc đoạn code]
 disable-model-invocation: true
