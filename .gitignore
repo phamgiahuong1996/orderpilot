@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Environment variables (mật khẩu DB, API key — KHÔNG đưa lên GitHub)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Claude Code — cài đặt cá nhân trên máy (không commit)
+.claude/settings.local.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
