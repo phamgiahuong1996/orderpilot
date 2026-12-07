@@ -29,13 +29,13 @@ export default function Home() {
         const response = await fetch(HEALTH_URL, { signal: controller.signal });
 
         if (!response.ok) {
-          throw new Error(`Server trả về status ${response.status}`);
+          throw new Error(`Server responded with status ${response.status}`);
         }
 
         const data: unknown = await response.json();
 
         if (!isHealthResponse(data)) {
-          throw new Error("Response không đúng định dạng");
+          throw new Error("Unexpected response format");
         }
 
         setHealth({ kind: "success", status: data.status });
@@ -43,7 +43,7 @@ export default function Home() {
         if (controller.signal.aborted) return;
 
         const message =
-          error instanceof Error ? error.message : "Lỗi không xác định";
+          error instanceof Error ? error.message : "Unknown error";
         setHealth({ kind: "error", message });
       }
     }
@@ -57,7 +57,7 @@ export default function Home() {
     <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
       <h1 className="text-2xl font-semibold">OrderPilot</h1>
 
-      {health.kind === "loading" && <p>Đang kiểm tra backend...</p>}
+      {health.kind === "loading" && <p>Checking backend...</p>}
 
       {health.kind === "success" && (
         <p className="text-green-600">Backend: {health.status}</p>
@@ -65,7 +65,7 @@ export default function Home() {
 
       {health.kind === "error" && (
         <p role="alert" className="text-red-600">
-          Không gọi được backend: {health.message}
+          Cannot reach backend: {health.message}
         </p>
       )}
     </main>
