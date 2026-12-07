@@ -129,10 +129,11 @@ Tỷ lệ tự viết: **Giai đoạn 1 khoảng 50%** (tự gõ phần cốt l�
 
 > Cập nhật mục này sau mỗi buổi học.
 
-- **Giai đoạn:** 0 — Setup
-- **Đang làm:** Tạo repo, chạy Express hello world, gọi từ React
-- **Việc tiếp theo:** CRUD menu (in-memory) → kết nối PostgreSQL qua Prisma
-- **Vướng mắc:** (chưa có)
+- **Giai đoạn:** 1 — Backend nền tảng với Express (đã xong Giai đoạn 0 ngày 01/12/2026)
+- **Đang làm:** Đã có Express + TypeScript với `GET /health`, middleware CORS, trang Next.js gọi được backend
+- **Việc tiếp theo:** CRUD menu (in-memory) → chạy PostgreSQL bằng Docker → kết nối qua Prisma
+- **Vướng mắc:** (không có)
+- **Cần ôn:** type và runtime validation, Same-Origin Policy/CORS, kể luồng request → middleware → handler → response
 
 ## 9. Nhật ký quyết định thiết kế
 
@@ -144,6 +145,9 @@ Tỷ lệ tự viết: **Giai đoạn 1 khoảng 50%** (tự gõ phần cốt l�
 | 01/12/2026 | PostgreSQL + Prisma | Phổ biến trong tin tuyển dụng, có pgvector cho RAG | Phải học SQL |
 | 01/12/2026 | Tự động chọn model theo lệnh: mặc định Sonnet, Opus cho /design, /code (lập kế hoạch), /fix-hard | Tiết kiệm lượt dùng gói Pro, chỉ dùng model mạnh khi cần suy nghĩ sâu | Phải nhớ dùng /fix-hard khi lỗi khó |
 | 01/12/2026 | Dùng VS Code + Claude Code | Cùng tài khoản Claude với Project Orderpilot, tự đọc CLAUDE.md → tuân thủ PROJECT.md, có chế độ lập kế hoạch trước khi code | Agent dễ "làm hộ" → phải giới hạn ở Giai đoạn 1; gói Pro có giới hạn lượt dùng |
+| 01/12/2026 | Backend chạy `.ts` trực tiếp bằng Node (`node --watch`), `tsc` chỉ để type-check | Không thêm thư viện | Chạy không kiểm tra type, không dùng được `enum`; sang NestJS phải đổi cấu hình |
+| 01/12/2026 | Backend ghim `typescript@6` | Tương thích tool an toàn hơn bản 7 mới | Chưa được tốc độ type-check của bản 7 |
+| 01/12/2026 | Tự viết middleware CORS, chỉ cho phép một origin | Hiểu CORS và middleware; không mở `*` | Chưa xử lý preflight `OPTIONS`, origin đang viết cứng |
 
 ## 10. Danh sách "Làm sau" (ý tưởng ngoài scope)
 
