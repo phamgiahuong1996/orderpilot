@@ -131,7 +131,7 @@ Tỷ lệ tự viết: **Giai đoạn 1 khoảng 50%** (tự gõ phần cốt l�
 
 - **Giai đoạn:** 1 — Backend nền tảng với Express (đã xong Giai đoạn 0 ngày 01/12/2026)
 - **Đang làm:** Đã có Express + TypeScript với `GET /health`, middleware CORS, trang Next.js gọi được backend
-- **Việc tiếp theo:** CRUD menu (in-memory) → chạy PostgreSQL bằng Docker → kết nối qua Prisma
+- **Việc tiếp theo:** PostgreSQL bằng Docker + Prisma schema + migration → CRUD `categories` (zod, error handler) → CRUD `menu-items`
 - **Vướng mắc:** (không có)
 - **Cần ôn:** type và runtime validation, Same-Origin Policy/CORS, kể luồng request → middleware → handler → response
 
@@ -148,10 +148,15 @@ Tỷ lệ tự viết: **Giai đoạn 1 khoảng 50%** (tự gõ phần cốt l�
 | 01/12/2026 | Backend chạy `.ts` trực tiếp bằng Node (`node --watch`), `tsc` chỉ để type-check | Không thêm thư viện | Chạy không kiểm tra type, không dùng được `enum`; sang NestJS phải đổi cấu hình |
 | 01/12/2026 | Backend ghim `typescript@6` | Tương thích tool an toàn hơn bản 7 mới | Chưa được tốc độ type-check của bản 7 |
 | 01/12/2026 | Tự viết middleware CORS, chỉ cho phép một origin | Hiểu CORS và middleware; không mở `*` | Chưa xử lý preflight `OPTIONS`, origin đang viết cứng |
+| 08/12/2026 | Sản phẩm theo hướng global: tiền USD, code/API/giao diện tiếng Anh, thời gian lưu UTC, múi giờ quán theo IANA | Theo chuẩn quốc tế | Chưa có i18n và nhiều loại tiền |
+| 08/12/2026 | Lưu tiền bằng số nguyên cents (`priceCents`) | Tránh sai số số thực, đơn giản hơn `Decimal` | Phải đổi đơn vị khi hiển thị |
+| 08/12/2026 | Dùng PostgreSQL + Prisma + zod ngay, bỏ bước CRUD in-memory; `Category` là bảng riêng | Không viết code tạm rồi bỏ | Phải học nhiều thứ cùng lúc |
+| 08/12/2026 | `MenuItem` dùng soft delete (`deletedAt`) | Đơn hàng cũ vẫn trỏ tới được món | Mọi truy vấn phải lọc món đã xóa |
 
 ## 10. Danh sách "Làm sau" (ý tưởng ngoài scope)
 
-- (trống)
+- Đa ngôn ngữ (i18n)
+- Hỗ trợ nhiều loại tiền ngoài USD
 
 ## 11. Lệnh tắt (tôi chỉ gõ 1 lệnh, AI tự hiểu phải làm gì)
 
