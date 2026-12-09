@@ -7,6 +7,9 @@ build/
 .next/
 out/
 
+# Prisma Client được sinh ra từ schema (chạy `prisma generate`)
+backend/src/generated/
+
 # Environment variables (mật khẩu DB, API key — KHÔNG đưa lên GitHub)
 .env
 .env.*
